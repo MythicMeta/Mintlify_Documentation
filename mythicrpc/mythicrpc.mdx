@@ -228,7 +228,7 @@ If you set `DeleteAfterFetch` to `true`, then once any agent fetches this file f
 #### SendMythicRPCFileBrowserCreate
 
 This function allows you to register "files" within the File Browser. There's no actual file content with these, instead it's more metadata specific. The `TaskID` parameter is required because it allows Mythic to scope this data to the right operation and associate it with coming from a specific task.
-The content of the `FileBrowser` class is the same as when an agent is trying to hook into this same functionality [from the agent side](customizing/hooking-features/file-browser).
+The content of the `FileBrowser` class is the same as when an agent is trying to hook into this same functionality [from the agent side](/customizing/hooking-features/file-browser).
 
 #### SendMythicRPCFileBrowserParsePath
 
@@ -301,7 +301,7 @@ This can be helpful as part of a `process_response` function call when doing lat
 #### SendMythicRPCProcessCreate
 
 This function allows you to create new processes for the Process Browser in the Mythic UI. The `TaskID` value is required as it allows Mythic to scope the data to the appropriate operation.
-The array of Process data is the same as what the [agent would supply](customizing/hooking-features/process_list) when doing the same thing.
+The array of Process data is the same as what the [agent would supply](/customizing/hooking-features/process_list) when doing the same thing.
 
 #### SendMythicRPCProcessSearch
 
