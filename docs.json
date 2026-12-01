@@ -1200,5 +1200,39 @@
       "format": "woff2",
       "source": "https://fonts.gstatic.com/s/nunitosans/v15/pe0TMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfGWVpNn64CL7U8upHZIbMV51Q42ptCp7t1R-s.woff2"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/customizing/c2-related-development/server-side-coding/opsec-checks-for-c2-profiles",
+      "destination": "/customizing/c2-related-development/server-side-coding/2.2.2-opsec-checks-for-c2-profiles"
+    },
+    {
+      "source": "/customizing/c2-related-development/server-side-coding/8.-get-ioc",
+      "destination": "/customizing/c2-related-development/server-side-coding/2.2.7-get-ioc"
+    },
+    {
+      "source": "/customizing/c2-related-development/server-side-coding/c2-docker-containers",
+      "destination": "/customizing/c2-related-development/server-side-coding/2.3.1-c2-docker-containers"
+    },
+    {
+      "source": "/customizing/c2-related-development/server-side-coding/6.-file-hosting",
+      "destination": "/customizing/c2-related-development/server-side-coding/2.2.5-file-hosting"
+    },
+    {
+      "source": "/customizing/c2-related-development/server-side-coding/5.-sample-message",
+      "destination": "/customizing/c2-related-development/server-side-coding/2.2.4-sample-message"
+    },
+    {
+      "source": "/c2-profiles/http",
+      "destination": "/operational-pieces/c2-profiles/http"
+    },
+    {
+      "source": "/c2-profiles",
+      "destination": "/operational-pieces/c2-profiles"
+    },
+    {
+      "source": "/version-2.3/customizing/payload-type-development/payload-type-info/container-syncing",
+      "destination": "/version-2.3/customizing/payload-type-development/container-syncing"
+    }
+  ]
 }
