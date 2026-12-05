@@ -86,6 +86,7 @@
                           "version-4.0/operational-pieces/c2-profiles/save-parameters"
                         ]
                       },
+                      "version-4.0/operational-pieces/crypto-providers",
                       "version-4.0/operational-pieces/api-tokens"
                     ]
                   },
@@ -255,7 +256,8 @@
                               "version-4.0/customizing/payload-type-development/create_tasking/agent-side-coding/delegates",
                               "version-4.0/customizing/payload-type-development/create_tasking/agent-side-coding/8.-interactive-tasking",
                               "version-4.0/customizing/payload-type-development/create_tasking/agent-side-coding/agent-rpc",
-                              "version-4.0/customizing/payload-type-development/create_tasking/agent-side-coding/file-editor-protocol"
+                              "version-4.0/customizing/payload-type-development/create_tasking/agent-side-coding/file-editor-protocol",
+                              "version-4.0/customizing/payload-type-development/create_tasking/agent-side-coding/crypto-providers"
                             ]
                           }
                         ]
@@ -322,7 +324,8 @@
                         ]
                       },
                       "version-4.0/customizing/3.-consuming-containers/auth",
-                      "version-4.0/customizing/3.-consuming-containers/chat"
+                      "version-4.0/customizing/3.-consuming-containers/chat",
+                      "version-4.0/customizing/3.-consuming-containers/crypto-providers"
                     ]
                   },
                   "version-4.0/customizing/4.-extending-agent-commands",

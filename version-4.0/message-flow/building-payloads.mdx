@@ -84,3 +84,25 @@ Notice how the only real difference here is that IF the payload type definition 
 These keys can be part of a C2 Profile or they could be part of a payload type's build parameters.
 This is why you see this flow happening in two places.
 Other than that, when it comes to building a payload, the translation container has very little interaction.
+
+### Crypto Provider Version
+
+When a crypto parameter selects a [crypto provider](/version-4.0/operational-pieces/crypto-providers), Mythic prepares the provider's side before the payload container builds:
+
+```mermaid
+sequenceDiagram
+    participant O as Operator
+    participant M as Mythic
+    participant R as Crypto Provider
+    participant P as Payload Container
+    O ->>+ M: Sends Build Request
+    M ->> M: Checks the Payload Type Supports the Scheme
+    M ->>+ R: prepare_profile
+    R -->>- M: Profile Reference and Agent Configuration
+    M ->>+ P: Forward Build Parameters with provider_config
+    P ->> P: Embed provider_config and Build
+    P -->>- M: Send finished Payload
+    M -->>- O: Update with new Build Status
+```
+
+The payload is bound to the profile the provider prepared, and every callback from it uses that provider.

@@ -133,6 +133,7 @@ So what are all these components in the Parameter definitions?
 * `default_value` - What is the default value for this parameter
 * `verifier_regex` - Optional feature you can use to provide a regex that indicates if a value is valid or not for the operator
 * `required` - Is this field required for the operator to fill out
+* `crypto_type` - The value selects how the agent's messages are encrypted, and Mythic generates keys for built-in choices such as `aes256_hmac`. For `String`, `ChooseOne` and `ChooseOneCustom` parameters, the payload builder also offers each [crypto provider](/version-4.0/operational-pieces/crypto-providers) scheme that the payload type supports, as `provider:<service>:<scheme>`
 * `parameter_type` - What type of parameter is this:
     * `String` - you get a `string` value
     * `ChooseOne`` - you get a `string` value

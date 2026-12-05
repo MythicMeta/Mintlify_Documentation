@@ -227,6 +227,24 @@ To access the payload that you're going to wrap, use the `payloadBuildMsg.Wrappe
 
 When you're done generating the payload, return the new result the same way as a normal payload in the [build](#30-building) process.
 
+### 1.2 Crypto Providers
+
+A payload type lists the [crypto provider](/version-4.0/customizing/3.-consuming-containers/crypto-providers) schemes its agents implement in `SupportedCryptoSchemes`, a field of the Go library's `PayloadType`, synced as `supported_crypto_schemes`.
+Mythic offers a provider's scheme only in payload types that list it.
+Entries are bare scheme names, such as `"example"`, independent of the provider container's name.
+Leave the field empty if your agent supports no crypto providers.
+
+```go
+var payloadDefinition = agentstructs.PayloadType{
+    Name:                   "basicAgent",
+    SupportedCryptoSchemes: []string{"example"},
+    // ...
+}
+```
+
+The builder reads the provider's configuration from the crypto parameter; see [Building](#30-building).
+The agent follows the rules in [Crypto Providers](/version-4.0/customizing/payload-type-development/create_tasking/agent-side-coding/crypto-providers).
+
 ## 2.0 Build Parameters
 
 Build parameters define the components shown to the user when creating a payload.
@@ -624,6 +642,19 @@ type PayloadBuildMessage struct {
 ```
 </Tab>
 </Tabs>
+
+In Go, a crypto parameter's value is a `CryptoArg` with `Value`, `EncKey` and `DecKey`.
+For a [crypto provider](#12-crypto-providers) selection, `Value` is `provider:<service>:<scheme>`, `EncKey` and `DecKey` are empty, and `ProviderConfig` holds the provider's build configuration as standard base64.
+Decode it with `cryptoproviderstructs` from `github.com/MythicMeta/MythicContainer` and embed it in the agent the way the scheme expects:
+
+```go
+arg, err := c2Profile.GetCryptoArg("AESPSK") // handle err
+_, scheme, external, err := cryptoproviderstructs.ParseSelection(arg.Value) // handle err
+if external {
+    config, err := cryptoproviderstructs.DecodeProviderConfig(arg.ProviderConfig) // handle err
+    // embed config as scheme expects
+}
+```
 
 Depending on the status of your build (success or error), either the message or build\_stderr values will be presented to the user via the UI notifications. However, at any time you can go back to the Created Payloads page and view the build message, build errors, and build stdout for any payload.
 <Info>

@@ -40,3 +40,30 @@ This is where a decision point happens:
 Mythic then processes the message according to the "action" listed.
 
 Mythic then potentially goes back to the translation container to convert the response message back to the agent's custom C2 spec before finally returning everything back through the C2 Profile docker container.
+
+### Crypto Provider Version
+
+If the UUID belongs to a payload or callback that uses a [crypto provider](/version-4.0/operational-pieces/crypto-providers), Mythic has the provider open the message and seal the response:
+
+```mermaid
+sequenceDiagram
+    participant R as Crypto Provider
+    participant M as Mythic
+    participant C as C2 Profile Container
+    participant A as Agent
+    A ->>+ C: Agent Sends Message
+    C ->>+ M: C2 Forwards to Mythic
+    M ->> M: Base64 Decode and fetch UUID
+    M ->>+ R: open
+    R -->>- M: Return Plaintext
+    M ->> M: Process Message
+    M ->> M: Process Delegates
+    M ->>+ R: seal
+    R -->>- M: Return Encrypted Response
+    M ->> M: Keep the Response
+    M -->>- C: Return Final Blob
+    C -->>- A: Return Final Message
+```
+
+Mythic keeps each sealed response, so an identical resend of the message gets the same response without being processed again.
+An agent's first message goes to the provider's `begin_session` instead of `open`; see [Crypto Providers](/version-4.0/customizing/payload-type-development/create_tasking/agent-side-coding/crypto-providers).

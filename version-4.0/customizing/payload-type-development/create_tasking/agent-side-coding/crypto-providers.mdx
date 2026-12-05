@@ -1,0 +1,36 @@
+---
+title: "11. Crypto Providers"
+---
+
+An agent built for a [crypto provider](/version-4.0/customizing/3.-consuming-containers/crypto-providers) keeps Mythic's framing: base64 of the routing UUID followed by the provider's bytes.
+The plaintext inside is the usual agent message JSON.
+How the bytes are encrypted is up to the provider's protocol; the rules below apply to every provider.
+
+## Establishing a callback
+
+1. Send the provider's registration message to the payload UUID.
+2. Take the staging UUID from the provider's authenticated reply, and only from there.
+3. Send a normal `checkin` on the staging UUID, with the payload UUID as `uuid`.
+4. Use the `id` in the check-in reply, the callback UUID, from then on.
+
+Messages on the payload and staging UUIDs carry only the registration or the check-in.
+Responses, delegates and other traffic wait for the callback UUID.
+
+## Lost and replaced replies
+
+* After a lost or failed reply, resend the identical bytes. Mythic recognizes the packet and returns the reply it kept, however late the resend. A re-encrypted copy is a new message.
+* If a resent registration keeps failing for a few minutes, start again with a new registration. Do the same if a resent check-in keeps failing for more than 5 minutes.
+* Mythic may answer `{"status": "error", "error": "..."}` in place of the expected reply. That is the answer to the message: move on. Whatever the original reply carried, including tasks, is not delivered.
+
+## Message size
+
+Mythic doesn't split messages or fit replies to the provider's message limit.
+An incoming message over the limit is never processed, and a reply over it is replaced with an error.
+Keep what one request can bring back well inside the limit, for example with `tasking_size`.
+
+## Peer-to-peer
+
+Each P2P callback has its own provider session, whatever its parent uses.
+A parent learns which callback a connection belongs to from the delegate entry's `new_uuid` (also sent as `mythic_uuid`).
+Mythic sends it in the reply to the child's check-in, or to the child's first message if it already has a callback; the reply to a forwarded registration has none.
+If that reply is replaced with an error, the parent can't reach the child until it links to it again.
