@@ -1,0 +1,53 @@
+---
+title: "Crypto Providers"
+---
+
+## What is it?
+
+A crypto provider is a service container that encrypts and decrypts agent messages with a protocol Mythic doesn't have built in.
+Mythic still handles C2 profiles, UUIDs and tasking; it hands each message to the provider to open, and each reply to the provider to seal.
+
+An agent can use a provider only when its payload type supports one of the provider's schemes.
+The provider's and the agent's documentation say which schemes they implement.
+
+## Installing
+
+Install a provider like any other container:
+
+```bash
+sudo ./mythic-cli install github <url>
+```
+
+It appears with the consuming services on the Installed Services page, as a crypto provider with its schemes, session persistence, maximum message size and result retention.
+
+## Selecting a provider
+
+When you build a payload, a crypto parameter, such as the `http` profile's `AESPSK`, lists `<scheme> (<provider>)` beside the built-in choices.
+It does so for each scheme that a running provider offers and the payload type supports.
+Through the API, the value is `provider:<provider>:<scheme>`.
+
+Mythic asks the provider to prepare the payload's configuration before the payload container builds the agent.
+If the provider is unavailable or refuses, the build fails.
+
+Callbacks from that payload use the provider for as long as they live.
+While its container is stopped, their messages fail.
+
+## Warnings
+
+Mythic writes a warning to the [Event Feed](/version-4.0/operational-pieces/event-feed) when a provider:
+
+* fails to open or seal a message, with the provider's failure code but never the message contents;
+* doesn't answer, or answers with a reply Mythic can't accept;
+* can't seal a reply, for example because it's larger than the provider's message limit. Mythic sends the agent an error in its place.
+
+A replaced reply's tasks were not delivered.
+Mythic marks them failed, with the status `Error: crypto provider could not send this task` and a response explaining why.
+Issue them again; a task too large for the provider's message limit fails every time.
+
+Repeats of one problem on one callback collapse into a single entry with a count.
+
+## Limits
+
+* Callback configuration import refuses configurations that use a crypto provider, or whose payload uses one: an export does not contain the provider's session state.
+* Use a single Mythic server for a database with provider callbacks.
+* Mythic keeps each provider callback's sealed replies, and the results the provider saves, for the provider's result retention period. Long retention on busy callbacks grows the database.

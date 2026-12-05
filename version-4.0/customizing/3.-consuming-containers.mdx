@@ -11,7 +11,7 @@ Consuming containers are located by clicking the hamburger icon in the top left,
 
 ## Types
 
-There are 4 kinds of consuming containers:
+There are 5 kinds of consuming containers:
 
 * `webhook` - these containers get messages pertaining to alerts, callbacks, feedback, startup, and custom messages. Their goal is to take the data presented to them in these messages and send webhook messages to additional services (like slack/discord)
 
@@ -20,6 +20,8 @@ There are 4 kinds of consuming containers:
 * `eventing` - these containers get messages about custom functions and conditional checks in eventing workflows. They are used to do more complex decisions and actions within workflows than the basic functionality provided by Mythic's core.
 
 * `auth` - these containers extend the login functionality within Mythic. You can either add SSO support or custom auth (such as LDAP), but at the end of the process you have to return the email of the user to authenticate. This email is then checked against the operator's email addresses in Mythic to determine which account to create a JWT for.
+
+* `crypto` - these containers encrypt and decrypt agent messages with a protocol that Mythic doesn't have built in. Operators select one in a payload's crypto parameter, and Mythic calls it to establish each callback's session and to open and seal its messages. See [Crypto Providers](/version-4.0/customizing/3.-consuming-containers/crypto-providers).
 
 ## Commonalities
 

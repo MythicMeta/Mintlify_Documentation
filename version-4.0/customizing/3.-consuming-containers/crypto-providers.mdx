@@ -1,0 +1,77 @@
+---
+title: "Crypto Providers"
+---
+
+A crypto provider is a consuming container of type `crypto` that implements an encryption protocol for agents.
+Mythic keeps the C2 transport, UUID framing, message processing and routing, and calls the provider to establish sessions and to open and seal messages.
+Agent messages keep their usual format, and the provider's bytes are opaque to Mythic.
+
+Mythic's [crypto provider README](https://github.com/its-a-feature/Mythic/blob/Mythic-v4.0.0/mythic-docker/src/crypto/provider/README.md) is the specification, with every field, limit and rule; `schema.json` beside it describes the JSON messages.
+The Go package `github.com/MythicMeta/MythicContainer/cryptoproviderstructs` declares the messages, and the [crypto provider template](https://github.com/MythicMeta/ExampleContainers/tree/main/Payload_Type/crypto_provider) in ExampleContainers is a starting point.
+
+## Registration
+
+A provider registers through the consuming container sync, with `type: "crypto"` and its `crypto_capabilities`:
+
+```json
+{
+  "api_version": 1,
+  "schemes": ["example"],
+  "establishment": "single_round",
+  "session_persistence": "volatile",
+  "max_message_bytes": 1048576,
+  "result_retention_seconds": 300
+}
+```
+
+* `api_version` - `1`. Mythic refuses any other version.
+* `schemes` - the scheme names the provider implements. Operators select `provider:<container name>:<scheme>`.
+* `establishment` - `single_round`: an agent registers with one message and one reply.
+* `session_persistence` - `durable` or `volatile`, shown to operators.
+* `max_message_bytes` - the provider's own message limit, at most 64 MiB, shown to operators. The provider enforces it.
+* `result_retention_seconds` - how long the provider keeps results for repeated requests, at least 300.
+
+Payload types list the schemes their agents implement in `supported_crypto_schemes`; see [Payload Type Definition](/version-4.0/customizing/payload-type-development/payload-type-info/payload-type-definition#12-crypto-providers).
+
+## Requests
+
+Mythic publishes JSON requests on `mythic_exchange` with the routing key `<container name>_crypto_provider_rpc`, and reads the reply through its usual RPC reply queue.
+Binary fields are standard base64.
+
+| Method | When | Successful response |
+| --- | --- | --- |
+| `prepare_profile` | A payload that selects the provider is built | A `profile_ref`, and optional `agent_config` that the payload container receives as `provider_config` |
+| `begin_session` | An agent sends its registration to its payload UUID | A `session_ref`, `namespace` and reply `message`. The reply gives the agent `next_uuid`, its staging UUID |
+| `open` | A message arrives on the session's staging or callback UUID | The plaintext `message` |
+| `seal` | Mythic replies to that message | The encrypted `message` |
+
+A failed response has an `error` with a `code`, an optional `message` and an optional `outcome`.
+`rejected` promises that the failure changed nothing; `unresolved`, or no outcome, means it might have.
+Mythic does not repeat a `rejected` seal: it sends the agent an error in place of the reply.
+
+Each request carries `auth_context` in its body and in the `mythic-auth-context` AMQP header.
+Echo it in the response, and send the header on the storage calls you make for that request.
+
+Mythic waits 10 seconds for a reply and sends the same request, with the same `request_id`, up to three times.
+Return the saved outcome for a repeated `request_id`, refuse one reused with different input, and keep those results for `result_retention_seconds`.
+
+## Storage
+
+A provider can keep its state in Mythic's database.
+Publish storage requests on `mythic_exchange` with the routing key `mythic_rpc_crypto_provider_storage`, during a provider request and with its `mythic-auth-context` header.
+
+| Method | Purpose |
+| --- | --- |
+| `load` | Read one row by `namespace` and `state_id` |
+| `commit` | In one transaction: check expected row revisions, write rows and save the request's result |
+| `get_result` | Return the result saved for a `request_id` and input digest |
+
+To answer repeated requests exactly, look up the result with `get_result` before doing any work, then commit the state change and its result together.
+The README covers the limits and three common row layouts.
+
+## Limits
+
+* Registration is one round trip.
+* Storage is available only during a request: not at startup or in the background. Rows can't be listed or deleted.
+* Mythic serves storage calls one at a time.
+* Provider callbacks need a single Mythic server per database.
