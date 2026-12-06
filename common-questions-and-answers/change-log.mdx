@@ -101,7 +101,7 @@ The following are the breaking changes for this version
 
   * Control for container files has been moved into PyPi packages rather than just raw files on disk so that updating them will be easier going forward. The current version needed for this is version 22: `pip install mythic_c2`\_container`==0.0.22`
 
-* Updating to using a PyPi packages instead of local files means that you need to adjust the imports for all of the Python files for your C2 profiles. It's nothing too crazy, but you'll need to update like so if you've created your own C2 profiles: [C2 Docker Containers](/customizing/c2-related-development/server-side-coding/c2-docker-containers#c-2-profile-class).
+* Updating to using a PyPi packages instead of local files means that you need to adjust the imports for all of the Python files for your C2 profiles. It's nothing too crazy, but you'll need to update like so if you've created your own C2 profiles: [C2 Docker Containers](/customizing/c2-related-development/server-side-coding/2.3.1-c2-docker-containers).
 
 * Mythic crypto is defined by the Payload Type now rather than the C2 profile. This is part of a change to keep each container in charge of just one thing. Payload Types by default have Mythic handle their crypto, to have a Payload Type do something *other* than what Mythic does, set `mythic_encrypts = False` in the builder file for your Payload Type.
 
@@ -196,4 +196,4 @@ The following are the breaking changes for this version
 * Broke out transforms for commands and create/load operations to mirror the style of browser scripts
 * Exporting/Importing a payload type will bring along with it: payload code, all associated transforms, all command code, all browser scripts, and all c2 profile associated code.
 
-[PreviousFAQ / Troubleshooting Tips](/common-questions-and-answers/faq-troubleshooting-tips)[NextTip of the Week](/common-questions-and-answers/tip-of-the-week)
+[PreviousFAQ / Troubleshooting Tips](/common-questions-and-answers/faq-troubleshooting-tips)
