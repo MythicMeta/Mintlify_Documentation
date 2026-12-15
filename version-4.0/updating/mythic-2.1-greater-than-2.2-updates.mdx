@@ -14,7 +14,7 @@ When updating minor versions (2.1 to 2.2), make sure you drop your database with
 
 ## Split out C2 / PayloadTypes
 
-One of the issues we've had with Mythic in the past is that people just install it and start it, without any additional configuration. There's no issue with this, but this does mean that all payload types and all c2 profiles have their containers pulled down and started. If you're not expecting it, this can be a lot of space. There are ways to configure this, but there needs to be a way thats a bit more aparent. So, to help with this (and to help with versioning/updates overall), all Payload Types and C2 Profiles are now split out from the main Mythic repository.
+One of the issues we've had with Mythic in the past is that people just install it and start it, without any additional configuration. There's no issue with this, but this does mean that all payload types and all c2 profiles have their containers pulled down and started. If you're not expecting it, this can be a lot of space. There are ways to configure this, but there needs to be a way thats a bit more apparent. So, to help with this (and to help with versioning/updates overall), all Payload Types and C2 Profiles are now split out from the main Mythic repository.
 
 * Agents - [https://github.com/MythicAgents](https://github.com/MythicAgents)
 
@@ -26,7 +26,7 @@ To install an agent and c2 profile, you can use the `./mythic-cli install` scrip
 sudo ./mythic-cli install github https://github.com/MythicAgents/apfell
 ```
 
-The hope is that by making this an explicit step will allow people to be more cognizent about which agents/c2 profiles they're installing, how much space they're using, and allow payload types/c2 profiles to be updated at a higher frequency than the Mythic server itself.
+The hope is that by making this an explicit step will allow people to be more cognizant about which agents/c2 profiles they're installing, how much space they're using, and allow payload types/c2 profiles to be updated at a higher frequency than the Mythic server itself.
 
 The format required for these external agents/c2 profiles is documented and templated out for you here: [https://github.com/its-a-feature/Mythic\_External\_Agent](https://github.com/its-a-feature/Mythic_External_Agent). Simply mirror that folder structure and config file, then host your agent on github, and everybody will be able to install and leverage your code.
 
@@ -52,7 +52,7 @@ For any of these, if you don't want to leverage the standard Docker images, or i
 
 ## Mythic-cli
 
-Mythic used to leverage a large number of bash scripts to accomplish the task of start/stoping docker-compose and the agent/c2 profiles, resetting the database, processing various configuration files, and more. While bash is on all Linux systems where Mythic can run, that doesn't mean that all of the additional support binaries exist (jq, realpath, openssl, docker, etc). This can result in a bit of a headache; plus, maintaining bash scripts is a nightmare. To get around this, Mythic now comes with a pre-compiled Golang binary, `mythic-cli`, with the source code available to all at the [Mythic\_CLI](https://github.com/MythicMeta/Mythic_CLI) repository.
+Mythic used to leverage a large number of bash scripts to accomplish the task of start/stopping docker-compose and the agent/c2 profiles, resetting the database, processing various configuration files, and more. While bash is on all Linux systems where Mythic can run, that doesn't mean that all of the additional support binaries exist (jq, realpath, openssl, docker, etc). This can result in a bit of a headache; plus, maintaining bash scripts is a nightmare. To get around this, Mythic now comes with a pre-compiled Golang binary, `mythic-cli`, with the source code available to all at the [Mythic\_CLI](https://github.com/MythicMeta/Mythic_CLI) repository.
 
 All of the documentation on this website should already be updated to show how to use the `mythic-cli` binary instead of the support scripts, but if you find a place that doesn't, be sure to report it.
 
@@ -177,7 +177,7 @@ When developing, it's often very helpful to see messages as they travel through 
 
 ### grouped messages
 
-One of the issues we saw people face is an overwhelming number of alert messages. Specifically, when Mythic is too open to the internet and gets scanned, Mythic will report back that it can't find the agent messages in all of this scanning traffic. As an operator, you should still be notified that something is sending messages to you that Mythic can't process, but we don't want to bog down the system. So, Mythic will now "group" like messages. This only happens for "warning" messages, but instead of creating a new event feed entry and a new popup in the UI, Mythic will now increment a count assocaited with the message. If you mark this warning as "resolved" and you get another one of these messages, then you will get another event entry and another popup.
+One of the issues we saw people face is an overwhelming number of alert messages. Specifically, when Mythic is too open to the internet and gets scanned, Mythic will report back that it can't find the agent messages in all of this scanning traffic. As an operator, you should still be notified that something is sending messages to you that Mythic can't process, but we don't want to bog down the system. So, Mythic will now "group" like messages. This only happens for "warning" messages, but instead of creating a new event feed entry and a new popup in the UI, Mythic will now increment a count associated with the message. If you mark this warning as "resolved" and you get another one of these messages, then you will get another event entry and another popup.
 
 ## Going Forward Updates
 

@@ -67,7 +67,7 @@ sys.path.append(os.path.abspath(currentPath.name))
 
 1. In your `Mythic/InstalledServices/agentName/agentName/mythic/agent_functions` files, we need to replace all `mythic_payloadtype_container` with `mythic_container` . If you have an import like `from agent_functions.execute_pe import PRINTSPOOFER_FILE_ID` which references another command file, update it to `from .execute_pe import PRINTSPOOFER_FILE_ID`. If you include a local library at the same level as `agent_functions`, you can import it like `from [agent name].mythic.[package] import [thing]`
 
-If you're doing local development, you'll need a `rabbitmq_config.json` file at the same level as your `main.py` to tell your service where Mythic is located and the rabbitmq password. The configuration options you can supply can be found in the [Local Development](/customizing/payload-type-development#turning-a-vm-into-a-mythic-container) section.
+If you're doing local development, you'll need a `rabbitmq_config.json` file at the same level as your `main.py` to tell your service where Mythic is located and the rabbitmq password. The configuration options you can supply can be found in the [Local Development](/customizing/payload-type-development/payload-type-info/turning-a-vm-into-a-container) section.
 
 <Note>
 There are some changes to the `rabbitmq_config.json` file keys:

@@ -16,7 +16,7 @@ External agents need to connect to `mythic_rabbitmq` in order to send/receive me
 
 1. Install python 3.11+ (or Golang 1.23) in the VM or on the computer
 
-2. `pip3 install mythic-container` (this has all of the definitions and functions for the container to sync with Mythic and issue RPC commands). Make sure you get the right version of this PyPi package for the version of Mythic you're using ([#current-payloadtype-versions](/version-4.0/customizing/payload-type-development/payload-type-info/container-syncing#current-payloadtype-versions)). Alternatively, `go get -u github.com/MythicMeta/MythicContainer` for golang.
+2. `pip3 install mythic-container` (this has all of the definitions and functions for the container to sync with Mythic and issue RPC commands). Make sure you get the right version of this PyPi package for the version of Mythic you're using ([#current-payloadtype-versions](/version-4.0/customizing/payload-type-development/payload-type-info/container-syncing#current-container-versions)). Alternatively, `go get -u github.com/MythicMeta/MythicContainer` for golang.
 
 3. Create a folder on the computer or VM (let's call it path `/pathA`). Essentially, your `/pathA` path will be the new `InstalledServices/[agent name]` folder. Create a sub folder for your actual agent's code to live, like `/pathA/agent_code`. You can create a Visual Studio project here and simply configure it however you need.
 

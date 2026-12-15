@@ -43,7 +43,7 @@ There are two things to note here:
 
       * `completed` - boolean field to indicate that the task is done or not
 
-      * `status` - string field to indicate the current status of the task. If the task completes successfully, you can set this to `success`, otherwise you can use it to indicate a generic error mesage to the user. If you start the status with `error: `then in the Mythic UI that status message will turn red to help indicate an error. Any other status you set will appear as blue text.
+      * `status` - string field to indicate the current status of the task. If the task completes successfully, you can set this to `success`, otherwise you can use it to indicate a generic error message to the user. If you start the status with `error: `then in the Mythic UI that status message will turn red to help indicate an error. Any other status you set will appear as blue text.
 
 <Info>
 If you want to return a more verbose error message, then you can set `completed: true`, `status: "error: auth failed`, and then `user_output: "some more complex output that displays in the body of the UI under the task where you can have much more room`.
