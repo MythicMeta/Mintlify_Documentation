@@ -278,7 +278,7 @@ The complete v4 fields added to these definitions are:
 - `dynamic_query_function` — populate `ChooseOne` or `ChooseMultiple` values when the form needs them
 - `json_string_schema` — drive synchronized visual/source editing for `BuildParameterType.JSONString`
 
-The following is the class for the message sent to the dynamic query function, so you can see that you get access to the selected os, any other parameter values, the parameter name that's doing this query (in case you're using the same function for multiple parameters), and any user-defiend secrets.
+The following is the class for the message sent to the dynamic query function, so you can see that you get access to the selected os, any other parameter values, the parameter name that's doing this query (in case you're using the same function for multiple parameters), and any user-defined secrets.
 
 ```python
 class PTRPCDynamicQueryBuildParameterFunctionMessage:

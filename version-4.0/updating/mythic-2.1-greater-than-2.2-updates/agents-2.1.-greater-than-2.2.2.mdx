@@ -84,7 +84,7 @@ The next set of changes come to how you build your agent. Nothing major changed,
 
 ### builder.py
 
-Your main agent defintion file in the `agentName/mythic/agent_functions/` (typically called builder.py) has some updates.
+Your main agent definition file in the `agentName/mythic/agent_functions/` (typically called builder.py) has some updates.
 
 Replace your previous import:
 
@@ -127,7 +127,7 @@ Nothing fundamentally has changed with parsing C2 Profile Parameters for your ag
 
 **Crypto**
 
-When doing crypto with Mythic, there used to be a lot of hard coded components, such as needing a parameter name to be exactly `AESPSK`. Now, that is no longer the case. C2 Profiles can declare any parameter to be a crypto related one simply by putting `crypto=True` in that C2 Profile's python definition file. As the payload creator though, what this means for you is that you don't just get a single base64 string back. The point here is to make crypto more modular and expansive, so you might get matching encryption/decryption keys, you might get a public key and a private key, you might get blank values to use for plaintext, etc. To suppor this, if a C2 profile parameter has `crypto=True`, then the `value` you get when iterating will be a `dictionary`. This dictionary has three components:
+When doing crypto with Mythic, there used to be a lot of hard coded components, such as needing a parameter name to be exactly `AESPSK`. Now, that is no longer the case. C2 Profiles can declare any parameter to be a crypto related one simply by putting `crypto=True` in that C2 Profile's python definition file. As the payload creator though, what this means for you is that you don't just get a single base64 string back. The point here is to make crypto more modular and expansive, so you might get matching encryption/decryption keys, you might get a public key and a private key, you might get blank values to use for plaintext, etc. To support this, if a C2 profile parameter has `crypto=True`, then the `value` you get when iterating will be a `dictionary`. This dictionary has three components:
 
 ```
 {
@@ -188,7 +188,7 @@ for c2 in self.c2info:
 base_code = base_code.replace("C2PROFILE_HERE", all_c2_code)
 ```
 
-Here we're checking if the value is an instance of `dict` which means we're looking at crypto information, we check if the value is a `str` which is the normal other data, and if it's neither of those, then it's the array of dictionaires for our header values. You can of course also check if the `key` matches the name of the C2 Profile Parameter values (`AESPSK` and `headers`) and do your check that way too.
+Here we're checking if the value is an instance of `dict` which means we're looking at crypto information, we check if the value is a `str` which is the normal other data, and if it's neither of those, then it's the array of dictionaries for our header values. You can of course also check if the `key` matches the name of the C2 Profile Parameter values (`AESPSK` and `headers`) and do your check that way too.
 
 #### Build status
 
